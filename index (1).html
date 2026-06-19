@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Suraj's .NET Roadmap</title>
+  <meta name="description" content="14-week .NET/C# job-ready roadmap tracker" />
+  <meta name="theme-color" content="#6366f1" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content=".NET Roadmap" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #f8f9fa; font-family: 'Segoe UI', sans-serif; -webkit-tap-highlight-color: transparent; }
+    ::-webkit-scrollbar { display: none; }
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    const STORAGE_KEY = "suraj-dotnet-roadmap-v2";
+
+    const PHASES = {
+      1: { label: "PHASE 1 · C# FOUNDATIONS", color: "#6366f1", bg: "#eef2ff" },
+      2: { label: "PHASE 2 · ASP.NET + DATABASE", color: "#0891b2", bg: "#ecfeff" },
+      3: { label: "PHASE 3 · PROJECT + LAUNCH", color: "#16a34a", bg: "#f0fdf4" },
+      4: { label: "PHASE 4 · INTERVIEW + APPLY", color: "#dc2626", bg: "#fef2f2" },
+    };
+
+    const WEEKS = [
+      {
+        week: 1, phase: 1, title: "C# Basics",
+        resource: { label: "Bro Code — C# Full Course", link: "https://www.youtube.com/results?search_query=bro+code+c+sharp+full+course" },
+        days: [
+          { day: 1, topic: "Setup IDE (Visual Studio / dotnetfiddle) + Hello World + Console I/O" },
+          { day: 2, topic: "Variables & Data Types (int, double, string, bool, char) + Type Conversion" },
+          { day: 3, topic: "Operators — arithmetic, relational, logical, assignment" },
+          { day: 4, topic: "Conditionals — if / else if / else, switch statement" },
+          { day: 5, topic: "Increment/Decrement, operator precedence + 10 practice problems" },
+          { day: 6, topic: "Simple Console Calculator (+, −, ×, ÷, modulus)", project: true },
+          { day: 7, topic: "Revise Week 1 — rebuild the calculator without looking at notes" },
+        ],
+      },
+      {
+        week: 2, phase: 1, title: "Loops, Arrays, Strings, Methods",
+        resource: { label: "Microsoft Learn — C# Part 2", link: "https://learn.microsoft.com/en-us/training/paths/get-started-c-sharp-part-2/" },
+        days: [
+          { day: 1, topic: "Loops — for, while, do-while" },
+          { day: 2, topic: "Arrays — declaring, looping, basic operations" },
+          { day: 3, topic: "Strings — Substring, Split, Trim, Replace, Contains, ToUpper/Lower" },
+          { day: 4, topic: "Methods — parameters, return types, method overloading" },
+          { day: 5, topic: "2D Arrays + intro to List<T>" },
+          { day: 6, topic: "Student Grade Calculator (arrays + methods + strings)", project: true },
+          { day: 7, topic: "Revise + 30 min aptitude practice (IndiaBix)" },
+        ],
+      },
+      {
+        week: 3, phase: 1, title: "OOP — Part 1",
+        resource: { label: "Microsoft Learn — OOP in C#", link: "https://learn.microsoft.com/en-us/training/modules/csharp-object-oriented/" },
+        days: [
+          { day: 1, topic: "Classes & Objects — what, why, how to create" },
+          { day: 2, topic: "Constructors — default, parameterized, the 'this' keyword" },
+          { day: 3, topic: "Properties & Fields — get/set, encapsulation" },
+          { day: 4, topic: "Static vs Instance members" },
+          { day: 5, topic: "Access Modifiers — public, private, protected" },
+          { day: 6, topic: "Library Book Management System (console, OOP)", project: true },
+          { day: 7, topic: "Revise OOP — write every definition from memory, no peeking" },
+        ],
+      },
+      {
+        week: 4, phase: 1, title: "OOP — Part 2 + Exceptions",
+        resource: { label: "Mosh — OOP: Inheritance & Interfaces", link: "https://www.youtube.com/results?search_query=mosh+c+sharp+oop+inheritance+interfaces" },
+        days: [
+          { day: 1, topic: "Inheritance — base/derived class, the 'base' keyword" },
+          { day: 2, topic: "Polymorphism — virtual, override, method overriding" },
+          { day: 3, topic: "Interfaces — why use them, syntax" },
+          { day: 4, topic: "Abstract classes vs Interfaces — when to use which" },
+          { day: 5, topic: "Exception Handling — try/catch/finally, throw, custom exceptions" },
+          { day: 6, topic: "Employee Management System (inheritance + interfaces)", project: true },
+          { day: 7, topic: "Revise — quiz yourself on the top 10 OOP interview questions" },
+        ],
+      },
+      {
+        week: 5, phase: 1, title: "Consolidation Week",
+        resource: { label: "Codewars — Practice C# Katas", link: "https://www.codewars.com/" },
+        days: [
+          { day: 1, topic: "Solve 5 mixed problems — loops + strings, no tutorials open" },
+          { day: 2, topic: "Solve 5 mixed problems — OOP, classes, inheritance" },
+          { day: 3, topic: "Rebuild Calculator + Grade Calculator from scratch, no notes" },
+          { day: 4, topic: "Rebuild Library System + Employee System from scratch, no notes" },
+          { day: 5, topic: "Plan a combined project — Mini Inventory System" },
+          { day: 6, topic: "Build the Mini Inventory System (loops + OOP + exceptions)", project: true },
+          { day: 7, topic: "Rest + reflect — your foundation is solid now. That matters." },
+        ],
+      },
+      {
+        week: 6, phase: 1, title: "Collections, LINQ, Files",
+        resource: { label: "Microsoft Learn — LINQ in C#", link: "https://learn.microsoft.com/en-us/dotnet/csharp/linq/" },
+        days: [
+          { day: 1, topic: "List<T> and Dictionary<TKey,TValue>" },
+          { day: 2, topic: "LINQ basics — Where, Select, OrderBy, FirstOrDefault" },
+          { day: 3, topic: "File Handling — File.ReadAllText, StreamReader/Writer" },
+          { day: 4, topic: "Generics — basic intro, why they're useful" },
+          { day: 5, topic: "Delegates & Events — just the fundamentals" },
+          { day: 6, topic: "Contact Book App (List + Dictionary + Save/Load from file)", project: true },
+          { day: 7, topic: "Revise + aptitude practice (30 min)" },
+        ],
+      },
+      {
+        week: 7, phase: 2, title: ".NET Core + ASP.NET Intro",
+        resource: { label: "Microsoft Learn — ASP.NET Core", link: "https://learn.microsoft.com/en-us/aspnet/core/" },
+        days: [
+          { day: 1, topic: "What is .NET Core — project structure, NuGet packages" },
+          { day: 2, topic: "ASP.NET Core — understanding the MVC pattern" },
+          { day: 3, topic: "Controllers & Actions — how a request flows through" },
+          { day: 4, topic: "Views & Razor syntax basics" },
+          { day: 5, topic: "Routing — how URLs map to controllers/actions" },
+          { day: 6, topic: "Build your first ASP.NET Core webpage (static info/about page)", project: true },
+          { day: 7, topic: "Revise + check in with Jiju (15-30 min call on progress)" },
+        ],
+      },
+      {
+        week: 8, phase: 2, title: "ASP.NET Core — Deeper",
+        resource: { label: "ASP.NET Core MVC Docs", link: "https://learn.microsoft.com/en-us/aspnet/core/mvc/overview" },
+        days: [
+          { day: 1, topic: "Model Binding & ViewModels" },
+          { day: 2, topic: "Forms — handling GET and POST requests" },
+          { day: 3, topic: "Validation — Data Annotations ([Required], [Range], etc.)" },
+          { day: 4, topic: "Layouts & Partial Views — reusing UI across pages" },
+          { day: 5, topic: "Basic Session / State management" },
+          { day: 6, topic: "Feedback Form Web App — fully working form + validation", project: true },
+          { day: 7, topic: "Revise ASP.NET concepts — explain MVC out loud to yourself" },
+        ],
+      },
+      {
+        week: 9, phase: 2, title: "Second Solo Project",
+        resource: { label: "Microsoft Learn — Razor Pages", link: "https://learn.microsoft.com/en-us/aspnet/core/tutorials/razor-pages/" },
+        days: [
+          { day: 1, topic: "Plan a second small app — Notes App or Simple Blog, in-memory data" },
+          { day: 2, topic: "Build Controllers + Routing — solo, no tutorial open" },
+          { day: 3, topic: "Build Views/Razor pages for it" },
+          { day: 4, topic: "Add form handling + validation" },
+          { day: 5, topic: "Polish UI + fix bugs" },
+          { day: 6, topic: "Finish Notes/Blog App — fully working end-to-end", project: true },
+          { day: 7, topic: "Browse QA / IT Support / Trainee listings — feel the market" },
+        ],
+      },
+      {
+        week: 10, phase: 2, title: "SQL + Entity Framework",
+        resource: { label: "EF Core — Get Started", link: "https://learn.microsoft.com/en-us/ef/core/get-started/overview/first-app" },
+        days: [
+          { day: 1, topic: "SQL Basics — SELECT, WHERE, INSERT, UPDATE, DELETE" },
+          { day: 2, topic: "SQL Joins, Primary Key / Foreign Key concepts" },
+          { day: 3, topic: "Entity Framework Core — DbContext, DbSet, Models" },
+          { day: 4, topic: "EF Core Migrations — connecting your code to a real database" },
+          { day: 5, topic: "CRUD operations using EF Core" },
+          { day: 6, topic: "Connect your ASP.NET project to a real database", project: true },
+          { day: 7, topic: "Revise SQL + EF — write 5 SQL queries from memory, no notes" },
+        ],
+      },
+      {
+        week: 11, phase: 3, title: "Build Your Main Project",
+        resource: { label: "GitHub — Create Account", link: "https://github.com/" },
+        days: [
+          { day: 1, topic: "Plan your main project — pick ONE: Task Manager / Product Catalog / Expense Tracker" },
+          { day: 2, topic: "Build the database schema + models" },
+          { day: 3, topic: "Build CRUD Controllers (Create, Read, Update, Delete)" },
+          { day: 4, topic: "Build Views/UI for all CRUD operations" },
+          { day: 5, topic: "Add validations + polish the UI" },
+          { day: 6, topic: "Test thoroughly — fix every bug you find", project: true },
+          { day: 7, topic: "Learn Git basics — init, add, commit, push" },
+        ],
+      },
+      {
+        week: 12, phase: 3, title: "Finish, Deploy, Resume, LinkedIn",
+        resource: { label: "Naukri — Job Search", link: "https://www.naukri.com/" },
+        days: [
+          { day: 1, topic: "Push complete project to GitHub + write a proper README" },
+          { day: 2, topic: "Deploy your project (Render / Azure free tier)" },
+          { day: 3, topic: "Build your resume — 1 page, skills + project at the top" },
+          { day: 4, topic: "Build / polish your LinkedIn profile fully" },
+          { day: 5, topic: "Message Jiju + connect with Sitecore/.NET devs on LinkedIn" },
+          { day: 6, topic: "Apply to your first 20-30 .NET/dev jobs (Naukri, LinkedIn, Instahyre)", project: true },
+          { day: 7, topic: "Rest + review the week — you are genuinely job-ready now" },
+        ],
+      },
+      {
+        week: 13, phase: 4, title: "Interview Prep",
+        resource: { label: "InterviewBit — C# Questions", link: "https://www.interviewbit.com/c-sharp-interview-questions/" },
+        days: [
+          { day: 1, topic: "Top 20 C# interview questions (OOP-heavy)" },
+          { day: 2, topic: "Top SQL interview questions" },
+          { day: 3, topic: "Practice explaining YOUR project out loud, in depth" },
+          { day: 4, topic: "Mock interview — with Jiju, or record yourself answering" },
+          { day: 5, topic: "Apply to 15-20 more jobs — make this a daily habit" },
+          { day: 6, topic: "Revise weak areas based on any interview feedback" },
+          { day: 7, topic: "Rest. Reflect on how far you've come since Day 1." },
+        ],
+      },
+      {
+        week: 14, phase: 4, title: "Apply Daily + Keep Going",
+        resource: { label: "LinkedIn — Jobs", link: "https://www.linkedin.com/jobs/" },
+        days: [
+          { day: 1, topic: "Apply to 15-20 jobs — your daily habit now" },
+          { day: 2, topic: "Revise any weak area flagged from recent interviews" },
+          { day: 3, topic: "Apply to 15-20 more jobs" },
+          { day: 4, topic: "Mock interview round 2 — sharper than last time" },
+          { day: 5, topic: "Apply to 15-20 more jobs" },
+          { day: 6, topic: "Polish your project explanation — make it second nature" },
+          { day: 7, topic: "Keep applying. Keep showing up. Repeat until the offer comes." },
+        ],
+      },
+    ];
+
+    const TOTAL_DAYS = WEEKS.reduce((sum, w) => sum + w.days.length, 0);
+
+    function findResumeWeekIndex(checked) {
+      for (let wi = 0; wi < WEEKS.length; wi++) {
+        for (const d of WEEKS[wi].days) {
+          if (!checked[`w${WEEKS[wi].week}-d${d.day}`]) return wi;
+        }
+      }
+      return WEEKS.length - 1;
+    }
+
+    function App() {
+      const [checked, setChecked] = useState(() => {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+      });
+      const [activeWeek, setActiveWeek] = useState(() => {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          return findResumeWeekIndex(saved);
+        } catch { return 0; }
+      });
+      const [resetArmed, setResetArmed] = useState(false);
+
+      const toggleDay = (key) => {
+        const updated = { ...checked, [key]: !checked[key] };
+        setChecked(updated);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(updated)); } catch {}
+      };
+
+      const handleReset = () => {
+        if (!resetArmed) { setResetArmed(true); setTimeout(() => setResetArmed(false), 3000); return; }
+        setChecked({}); setActiveWeek(0); setResetArmed(false);
+        try { localStorage.setItem(STORAGE_KEY, "{}"); } catch {}
+      };
+
+      const completedCount = Object.values(checked).filter(Boolean).length;
+      const progressPct = Math.round((completedCount / TOTAL_DAYS) * 100);
+      const currentDay = Math.min(completedCount + 1, TOTAL_DAYS);
+      const week = WEEKS[activeWeek];
+      const phase = PHASES[week.phase];
+
+      return (
+        <div style={{ fontFamily: "'Segoe UI', sans-serif", background: "#f8f9fa", minHeight: "100vh", padding: "24px 16px", paddingBottom: 40 }}>
+
+          {/* Header */}
+          <div style={{ textAlign: "center", marginBottom: 20 }}>
+            <div style={{ fontSize: 12, letterSpacing: 3, color: "#6b7280", textTransform: "uppercase", marginBottom: 6 }}>Suraj's Tech Career</div>
+            <h1 style={{ fontSize: 24, fontWeight: 800, color: "#111827" }}>Complete .NET Roadmap 🚀</h1>
+            <p style={{ color: "#6b7280", marginTop: 4, fontSize: 13 }}>14 Weeks · C# → ASP.NET → SQL → Job</p>
+          </div>
+
+          {/* Progress */}
+          <div style={{ maxWidth: 700, margin: "0 auto 24px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#374151", marginBottom: 6, fontWeight: 600 }}>
+              <span>🔥 Day {currentDay} of {TOTAL_DAYS}</span>
+              <span>{progressPct}% done</span>
+            </div>
+            <div style={{ height: 10, background: "#e5e7eb", borderRadius: 100, overflow: "hidden" }}>
+              <div style={{ height: "100%", width: `${progressPct}%`, background: "linear-gradient(90deg,#6366f1,#16a34a)", borderRadius: 100, transition: "width 0.3s" }} />
+            </div>
+          </div>
+
+          {/* Week pills */}
+          <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 8, maxWidth: 700, margin: "0 auto 20px" }}>
+            {WEEKS.map((w, i) => {
+              const p = PHASES[w.phase];
+              const allDone = w.days.every(d => checked[`w${w.week}-d${d.day}`]);
+              return (
+                <button key={w.week} onClick={() => setActiveWeek(i)} style={{ flexShrink: 0, padding: "8px 16px", borderRadius: 100, border: "none", cursor: "pointer", fontWeight: 700, fontSize: 13, background: activeWeek === i ? p.color : (allDone ? `${p.color}30` : "#e5e7eb"), color: activeWeek === i ? "#fff" : "#374151", whiteSpace: "nowrap" }}>
+                  {allDone && activeWeek !== i ? "✓ " : ""}W{w.week}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Week card */}
+          <div style={{ background: "#fff", borderRadius: 20, border: `2px solid ${phase.color}20`, padding: "20px 18px", maxWidth: 700, margin: "0 auto 20px" }}>
+            <div style={{ fontSize: 11, fontWeight: 700, color: phase.color, letterSpacing: 1, marginBottom: 4 }}>{phase.label}</div>
+            <div style={{ fontSize: 19, fontWeight: 800, color: "#111827", marginBottom: 14 }}>Week {week.week} — {week.title}</div>
+            {week.days.map((d) => {
+              const key = `w${week.week}-d${d.day}`;
+              const done = !!checked[key];
+              return (
+                <div key={key} onClick={() => toggleDay(key)} style={{ display: "flex", gap: 12, alignItems: "flex-start", padding: "10px 10px", marginBottom: 6, borderRadius: 12, cursor: "pointer", background: d.project ? phase.bg : "transparent", border: d.project ? `1px solid ${phase.color}40` : "1px solid transparent" }}>
+                  <div style={{ width: 22, height: 22, borderRadius: 7, flexShrink: 0, marginTop: 1, border: `2px solid ${done ? phase.color : "#d1d5db"}`, background: done ? phase.color : "transparent", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    {done && <span style={{ color: "#fff", fontSize: 13 }}>✓</span>}
+                  </div>
+                  <div>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: phase.color, marginBottom: 2 }}>Day {d.day}{d.project ? " · 🛠️ PROJECT" : ""}</div>
+                    <div style={{ fontSize: 14, color: done ? "#9ca3af" : "#374151", textDecoration: done ? "line-through" : "none", lineHeight: 1.4 }}>{d.topic}</div>
+                  </div>
+                </div>
+              );
+            })}
+            <a href={week.resource.link} target="_blank" rel="noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 12, fontSize: 12, color: phase.color, fontWeight: 600, textDecoration: "none" }}>
+              📚 {week.resource.label} →
+            </a>
+          </div>
+
+          {/* Fallback note */}
+          <div style={{ maxWidth: 700, margin: "0 auto 14px", background: "#fdf4ff", border: "1px solid #e9d5ff", borderRadius: 14, padding: "14px 16px", fontSize: 13, color: "#6b21a8" }}>
+            <strong>Fallback track (from Week 9):</strong> 20-30 min, 2x a week — lightly apply to Manual QA / IT Support / Trainee roles while .NET skills keep growing.
+          </div>
+
+          {/* Bonus note */}
+          <div style={{ maxWidth: 700, margin: "0 auto 14px", background: "#fff7ed", border: "1px solid #fed7aa", borderRadius: 14, padding: "14px 16px", fontSize: 13, color: "#78350f" }}>
+            <strong>Bonus:</strong> After Week 10, start Sitecore free course — your jiju's suggested long-term path. <a href="https://learning.sitecore.com/" target="_blank" rel="noreferrer" style={{ color: "#b45309", fontWeight: 600 }}>learning.sitecore.com →</a>
+          </div>
+
+          {/* Footer */}
+          <div style={{ maxWidth: 700, margin: "0 auto 14px", background: "linear-gradient(135deg,#6366f1,#16a34a)", borderRadius: 18, padding: "20px", textAlign: "center", color: "#fff" }}>
+            <div style={{ fontSize: 20, marginBottom: 4 }}>💪</div>
+            <div style={{ fontSize: 16, fontWeight: 800, marginBottom: 4 }}>Depth beats speed, Suraj</div>
+            <div style={{ fontSize: 13, opacity: 0.9, lineHeight: 1.6 }}>98 days. Check off today. Show up tomorrow.</div>
+          </div>
+
+          <div style={{ textAlign: "center" }}>
+            <button onClick={handleReset} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 12, color: resetArmed ? "#dc2626" : "#9ca3af", fontWeight: resetArmed ? 700 : 400 }}>
+              {resetArmed ? "Tap again to confirm reset" : "Reset all progress"}
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+    // Register service worker
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
